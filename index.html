@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Happy 20th Birthday</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Password overlay -->
+    <div id="lock-screen">
+        <div class="lock-box">
+            <h2>How do you say meme?</h2>
+            <input type="password" id="password-input" placeholder="Password">
+            <button id="password-button">Enter</button>
+            <p id="password-error"></p>
+        </div>
+    </div>
+
+    <!-- Main content -->
+    <div id="main-content">
+        <header>
+            <h1>Happy 20th Birthday!</h1>
+            <p>Happy Birthday Curly.</p>
+        </header>
+
+        <nav>
+            <a href="#memories">Memories</a>
+            <a href="#friends">Friends' Messages</a>
+            <a href="#games">Games</a>
+            <a href="#flowers">Flowers</a>
+        </nav> <!-- ✅ FIXED -->
+
+<section id="photos">
+    <h2>📸 Our Photos</h2>
+
+    <div class="photo-grid">
+
+        <div class="photo-card">
+            <img src="photo1.jpg" alt="Photo 1">
+        </div>
+
+        <div class="photo-card">
+            <img src="photo2.jpg" alt="Photo 2">
+        </div>
+
+        <div class="photo-card">
+            <img src="photo3.jpg" alt="Photo 3">
+        </div>
+
+    </div>
+</section>
+
+        <section id="memories">
+            <h2>🌿 Favourite Memories</h2>
+
+            <div class="memory-grid">
+                <div class="memory-card">
+                    <h3>The First Time We Met</h3>
+                    <p>The first time we met face to face — you had that little stache you called a “pedo stache”. Now you’ve upgraded to a full 2ft long rat on your top lip.</p>
+                </div>
+
+                <div class="memory-card">
+                    <h3>Your First C (or B?)</h3>
+                    <p>I still don’t know if this was a good or bad memory for you, but the first time you got a C — or was it a B? — you cried your eyes out. Honestly, you cried for both.</p>
+                </div>
+
+                <div class="memory-card">
+                    <h3>The Burgundy Shoes</h3>
+                    <p>This one is more of an “us” memory than just you. Those burgundy shoes… that’s all I need to say.</p>
+                </div>
+
+                <div class="memory-card">
+                    <h3>The Photography Studio</h3>
+                    <p>Make out session in the photography studio hehe.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="friends">
+            <h2>Friends' Messages</h2>
+
+            <div id="messages-list"></div> <!-- ✅ FIXED -->
+
+            <div id="message-form">
+                <h3>Add a new message</h3>
+                <input type="text" id="friend-name" placeholder="Your name">
+                <textarea id="friend-message" placeholder="Your message"></textarea>
+                <button id="add-message-button">Add Message</button>
+            </div>
+        </section>
+
+        <section id="games"> <!-- ✅ FIXED -->
+            <section id="quiz">
+                <h2>🎉 Birthday Quiz</h2>
+
+                <div id="quiz-questions">
+                    <div class="quiz-question" data-answer="a">
+                        <p>1. What is my favourite colour?</p>
+                        <div class="quiz-option" data-option="a">Green</div>
+                        <div class="quiz-option" data-option="b">Purple</div>
+                        <div class="quiz-option" data-option="c">Orange</div>
+                    </div>
+
+                    <div class="quiz-question" data-answer="b">
+                        <p>2. What is my favourite thing to do?</p>
+                        <div class="quiz-option" data-option="a">Sleep</div>
+                        <div class="quiz-option" data-option="b">Talking to my wife</div>
+                        <div class="quiz-option" data-option="c">Building Lego</div>
+                    </div>
+
+                    <div class="quiz-question" data-answer="a">
+                        <p>3. What is my favourite anime?</p>
+                        <div class="quiz-option" data-option="a">JOJO's</div>
+                        <div class="quiz-option" data-option="b">One Piece</div>
+                        <div class="quiz-option" data-option="c">Hunter x Hunter</div>
+                    </div>
+                </div>
+
+                <button id="quiz-submit">Submit Answers</button>
+                <p id="quiz-result"></p>
+            </section>
+        </section>
+
+        <section id="flowers">
+            <h2>Flowers Garden</h2>
+            <p>Each flower holds a message for you.</p>
+
+            <div id="flowers-grid">
+                <div class="flower" data-message="You cheeks blush to this certain pink. 🌼">🌼</div>
+                <div class="flower" data-message="Roses may be simple but you complicated asf. 🌹">🌹</div>
+                <div class="flower" data-message="This sunflower is you, I love you. 🌻">🌻</div>
+
+                <!-- Secret flower moved here -->
+                <div class="flower" data-message="secret">💚</div> <!-- ✅ FIXED -->
+            </div>
+
+            <p id="flower-message"></p>
+
+            <div id="flower-form">
+                <h3>Add a new flower</h3>
+                <input type="text" id="flower-symbol" placeholder="Flower emoji (e.g. 🌸)">
+                <input type="text" id="flower-text" placeholder="Message for him">
+                <button id="add-flower-button">Add Flower</button>
+            </div>
+
+            <p id="secret-message" style="display:none; color:#2b7a2b; font-weight:700; margin-top:15px;">
+                This is your secret message. I love you more than you know.
+            </p>
+        </section>
+
+        <footer>
+            <p>To the greatest of them all.</p>
+        </footer>
+
+    </div>
+<!-- Firebase v8 (compatible with your script.js) -->
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+
+<script>
+  const firebaseConfig = {
+    apiKey: "AIzaSyBTf3ddnHM0ZLrB8Ogk92SUKKedr1LlNMQ",
+    authDomain: "birthday-site-58cff.firebaseapp.com",
+    databaseURL: "https://birthday-site-58cff-default-rtdb.firebaseio.com",
+    projectId: "birthday-site-58cff",
+    storageBucket: "birthday-site-58cff.appspot.com",
+    messagingSenderId: "644384774305",
+    appId: "1:644384774305:web:1358694584631cfc1ab8e0"
+  };
+
+  firebase.initializeApp(firebaseConfig);
+</script>
+
+    <script src="script.js"></script>
+</body>
+</html>
